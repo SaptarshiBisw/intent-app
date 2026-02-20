@@ -1,0 +1,689 @@
+:root {
+  /* Colors — mapped from your Figma */
+  --c-bg: #FFFFFF;            /* App background */
+  --c-surface: #FFFFFF;       /* Restaurant cards */
+  --c-surface-2: #FFFFFF;     /* Panels (kept same since you said “all white”) */
+  --c-border: #E5E7EB;        /* Card stroke */
+
+  --c-text: #111827;          /* Primary text */
+  --c-text-2: #374151;        /* Secondary text */
+
+  --c-accent: #4338CA;        /* Primary action color (FAB, buttons, selected states) */
+  --c-danger: #DC2626;        /* Standard red (kept generic for now) */
+
+  /* Typography (kept neutral + mobile-friendly) */
+  --ff: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  --fs-0: 12px;
+  --fs-1: 14px;
+  --fs-2: 16px;
+  --fs-3: 18px;
+  --fs-4: 22px;
+
+  /* Spacing — aligned to your layout */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;   /* YOUR BASE UNIT */
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+
+  /* Radius — from your cards/chips */
+  --r-card: 16px;   /* Restaurant cards */
+  --r-chip: 16px;   /* Vibe/Occasion chips */
+
+  /* Motion (neutral defaults) */
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --brandbar-h: 100px;
+
+
+  /* Layout */
+  --maxw: 520px;    /* Keeps mobile centering on desktop */
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Base reset */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--ff);
+  font-size: var(--fs-2);
+  line-height: 1.4;
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+
+.app {
+  min-height: 100%;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  
+}
+
+.topbar {
+  position: sticky;
+  top: var(--brandbar-h);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  min-height: 72px;
+  background: var(--c-bg);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.topbar__title {
+  margin: 0;
+  font-size: var(--fs-4);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.topbar__subtitle {
+  margin: var(--s-1) 0 0 0;
+  font-size: var(--fs-1);
+  color: var(--c-text-2);
+}
+
+/* =========================================================
+   Main + List
+   ========================================================= */
+
+.main {
+  padding: var(--s-4);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4); /* your base 16px spacing */
+}
+
+/* =========================================================
+   FAB
+   ========================================================= */
+
+.fab {
+  position: fixed;
+  right: max(var(--s-4), calc((100vw - var(--maxw)) / 2 + var(--s-4)));
+  bottom: var(--s-4);
+  z-index: 20;
+
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 0;
+
+  background: var(--c-accent);
+  color: #ffffff;
+  font-size: 28px;
+  line-height: 1;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* =========================================================
+   Loader (full-screen overlay)
+   ========================================================= */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+#loader.hidden {
+  display: none;
+}
+
+/* =========================================================
+   Empty state
+   ========================================================= */
+
+.empty {
+  margin-top: var(--s-6);
+  padding: var(--s-6);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-card);
+  text-align: center;
+  color: var(--c-text-2);
+}
+
+.empty h2 {
+  margin: 0;
+  font-size: var(--fs-3);
+  color: var(--c-text);
+}
+
+/* --- Intent UI components (Step 2) --- */
+
+.card {
+  background: var(--card-bg, #fff);
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.card:active {
+  background: #F9FAFB;
+}
+
+.card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;   
+}
+
+.card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card__cuisine {
+  margin: 0;
+  font-size: 13px;
+  color: #374151;
+}
+
+.card__chips {
+  margin-top: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: #F4F6F8;
+  border-radius: 16px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.card__meta {
+   margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.card__budget,
+.card__locality {
+  white-space: nowrap;
+}
+
+.card__titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card__title {
+  flex: 1;
+  min-width: 0;            /* required for ellipsis in flex */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card__moreBtn {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 10px;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+
+.card__moreBtn img {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.card__divider {
+  width: 1px;
+  height: 16px;
+  background: #E5E7EB;
+  justify-self: center;
+}
+
+.card__budget {
+  color: #374151;
+  font-weight: 400;
+}
+
+.card__locality {
+  color: #374151;
+}
+
+.card__rupee {
+  color: #3D9648;
+  padding-right: 4px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: calc(100vh - 160px); /* fills screen minus header */
+  text-align: center;
+  color: #6B7280;
+}
+
+.empty__title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+}
+
+.empty__desc {
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0;
+}
+
+#empty.empty {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.filtersScreen{
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 72px); /* topbar is 72px */
+}
+
+.filtersScroll{
+  flex: 1;
+  overflow: auto;
+}
+
+.filtersFooter{
+  position: sticky;
+  bottom: 0;
+  background: var(--c-bg);
+  border-top: 1px solid var(--c-border);
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+}
+
+.filtersChips{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.chip--filter{
+  display: inline-flex;        /* THIS fixes stacking */
+  align-items: center;
+  justify-content: center;
+
+  height: 45px;
+  padding: 0 14px;             /* horizontal padding only */
+  border-radius: 16px;
+  border: 1px solid var(--c-border);
+  background: #FFFFFF;
+  color: var(--c-text-2);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+
+.chip--filter:active{
+  background: #F3F4F6;
+}
+
+.chip--selected{
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: #FFFFFF;
+}
+
+.filtersFooter{
+  display: flex;
+  gap: 12px;
+}
+
+.filtersFooter .btn{
+  flex: 1;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--c-border);
+  font-weight: 500;
+}
+
+.filtersFooter .btn--primary{
+  background: var(--c-accent);
+  color: #fff;
+  border-color: var(--c-accent);
+}
+
+.filtersFooter .btn:disabled{
+  background: #F3F4F6;
+  color: #9CA3AF;
+  border-color: #E5E7EB;
+}
+
+.filtersFooter .btn--ghost{
+  background: #FFFFFF;
+  color: var(--c-accent);
+  border: 1px solid var(--c-border);
+}
+
+.filtersFooter .btn--ghost:hover{
+  background: #F4F6F8;
+}
+
+.filtersBody{
+  padding-bottom: 24px;
+}
+
+.filtersGroup{
+  margin-top: 24px;
+}
+
+.filtersGroup:first-child{
+  margin-top: 0;
+}
+
+.filtersGroup__title{
+  margin-bottom: 12px; }
+
+.main--noBottomPad{
+  padding-bottom: 0 !important;
+}
+
+.filtersGroup__title{
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 0px;
+  margin-bottom: 6px;
+  color: var(--c-text-2);
+}
+
+#filtersBtn{
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--c-border);
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+#filtersBtn img{
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+#filtersBtn.is-active{
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+}
+
+#filtersBtn.is-active img{
+  filter: brightness(0) invert(1);
+}
+
+.form-label {
+  display: block;
+  margin: 0 0 6px 0;              /* label → input gap */
+  font-size: 14px;
+  font-weight: 600;               /* same as category label */
+  line-height: 1.2;
+  color: var(--c-text-2);
+}
+
+/* Locality needs extra spacing vs Restaurant Name */
+label[for="locality"] {
+  margin-top: 32px;               /* required */
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 10px;                  /* 10px horizontal + vertical */
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  background: #FFFFFF;
+
+  font-family: var(--ff);
+  font-size: 14px;
+  font-weight: 400;               /* regular when typing */
+  line-height: 20px;
+  color: var(--c-text);
+
+  outline: none;                  /* prevent default blue glow */
+}
+
+.input::placeholder {
+  color: #9CA3AF;
+}
+
+/* Active/focus state */
+.input:focus {
+  border-color: #4338CA;          /* exact */
+}
+
+/* Locality needs bottom spacing */
+#locality {
+  margin-bottom: 16px;
+
+}
+
+.restaurant-card {
+  margin-bottom: 16px;
+}
+
+#list .card + .card {
+  margin-top: 16px;
+}
+
+/* --- Card dropdown spec (160w × 88h) --- */
+.card__titleRow {
+  position: relative;
+}
+
+.card__menu {
+  position: absolute;
+  top: 34px;
+  right: 0;
+  z-index: 30;
+
+  width: 125px;
+  height: 104px;
+  padding: 4px 0;
+
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.10);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.12);
+}
+
+.card__menu.hidden {
+  display: none;
+}
+
+.card__menuItem {
+  width: 125px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.card__menuItem:active {
+  background: rgba(99, 73, 255, 0.12);
+}
+
+.card__menuIcon {
+  width: 22px;
+  height: 22px;
+  display: block;
+  color: #374151;
+}
+
+.card__menuLabel {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #374151;
+}
+
+.card__menuIcon--danger {
+  color: #E44538;
+}
+
+.card__menuItem[data-action="delete"]:active {
+  background: rgba(228, 69, 56, 0.12);
+}
+
+card__menuIcon svg,
+.card__menuIcon {
+  fill: currentColor;
+}
+
+/* --- Edit screen layout parity with Filters/Add --- */
+.screen--form {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 72px); /* same as filters */
+}
+
+.screen--form .screen__content {
+  flex: 1;
+}
+
+.screen--form .footer--sticky {
+  position: sticky;
+  bottom: 0;
+  background: var(--c-bg);
+  border-top: 1px solid var(--c-border);
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+}
+
+.footer--sticky {
+  display: flex;
+  gap: 12px;
+}
+
+.footer--sticky .btn {
+  flex: 1;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--c-border);
+  font-weight: 500;
+}
+
+.footer--sticky .btn--primary {
+  background: var(--c-accent);
+  color: #fff;
+  border-color: var(--c-accent);
+}
+
+.footer--sticky .btn:disabled {
+  background: #F3F4F6;
+  color: #9CA3AF;
+  border-color: #E5E7EB;
+}
+
+#editLocality {
+  margin-bottom: 16px;
+}
+
+label.field {
+  display: block;
+}
+
+#main {
+  padding-bottom: 32px;
+}
+
+.brandBar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  height: var(--brandbar-h);
+  width: 100%;
+  padding: 20px;              /* padding moved INSIDE */
+
+  border-radius: 0 0 16px 16px;
+  box-sizing: border-box;
+
+  background-image: url("../assets/background.svg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  display: flex;
+  align-items: flex-end;      /* bottom align content */
+  justify-content: space-between;
+}
+
+.brandBar__greeting {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 400; /* medium */
+  color: #fff;
+}
+
+.brandBar__logo {
+  width: 103px;
+  height: 30px;
+  display: block;
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles/styles.css" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <title>Intent</title>
+  </head>
+
+  <body>
+    <div id="app" class="app">
+      <section id="brandBar" class="brandBar" aria-label="Brand header">
+        <p class="brandBar__greeting">Hello Rishi</p>
+
+    <img
+      class="brandBar__logo"
+      src="./assets/logo.svg"
+      alt="Intent"
+      width="32"
+      height="32"
+    />
+    </section>
+      <header id="topbar" class="topbar">
+        <div class="topbar__left">
+        <h1 class="topbar__title">Restaurants</h1>
+        <p class="topbar__subtitle">Curated places matched to your intent.</p>
+    </div>
+
+    <div class="topbar__right">
+      <button id="filtersBtn" type="button" aria-label="Filters">
+  <img src="./icons/filter.svg" alt="" width="20" height="20" />
+</button>
+    </div>
+      </header>
+
+      <main id="main" class="main">
+        <div id="loader"></div>
+        <section id="list"></section>
+        <section id="empty" class="empty hidden">
+          <p class="empty__title">No restaurants found</p>
+          <p class="empty__desc">Please adjust filters to populate this section</p>
+        </section>
+      </main>
+
+      <button id="fab" class="fab">+</button>
+      <div id="portal"></div>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
